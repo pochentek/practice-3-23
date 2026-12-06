@@ -33,15 +33,30 @@ def instruction(row, index):
     return OPCODES[name], b, c
 
 
+def encode(fields):
+    """Упаковывает поля в 64-битное слово, младший байт первым."""
+    a, b, c = fields
+    word = a | b << OPCODE_BITS | c << (OPCODE_BITS + ADDRESS_BITS)
+    return word.to_bytes(WORD_BYTES, "little")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--test", action="store_true")
+    parser.add_argument("--fields", action="store_true")
     args = parser.parse_args()
     try:
         program = parse(args.source.read_text("utf-8-sig"))
+        words = [encode(fields) for fields in program]
+        binary = b"".join(words)
+        args.output.write_bytes(binary)
+        print(f"Размер файла: {len(binary)} байт")
         if args.test:
+            for word in words:
+                print(", ".join(f"0x{byte:02X}" for byte in word))
+        if args.fields:
             for a, b, c in program:
                 print(f"A={a}, B={b}, C={c}")
     except (OSError, ValueError, yaml.YAMLError) as error:

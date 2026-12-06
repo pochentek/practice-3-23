@@ -14,5 +14,9 @@
 
 Для Python 3.11+ установите зависимости командой
 `python -m pip install -r requirements.txt`.
-Запуск первого этапа: `python src/assembler.py examples/spec.yaml spec.bin --test`.
+Сборка: `python src/assembler.py examples/spec.yaml spec.bin --test`.
 Тесты: `python -m unittest discover -s tests -v`.
+
+Ассемблер записывает по 8 байт на команду и печатает общий размер.
+Флаг `--test` показывает байты, `--fields` — поля A, B, C.
+В примере spec.yaml четыре команды занимают 32 байта.
