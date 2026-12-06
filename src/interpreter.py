@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import math
 from pathlib import Path
 
 if __package__:
@@ -50,7 +51,7 @@ def execute(binary):
         elif a == OPCODES["write"]:
             memory[address(memory.get(c, 0))] = memory.get(b, 0)
         else:
-            raise ValueError("команда АЛУ пока недоступна")
+            memory[c] = math.sqrt(memory.get(b, 0))
     return memory
 
 
